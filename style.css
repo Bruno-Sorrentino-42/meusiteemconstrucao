@@ -1,0 +1,116 @@
+/* Importação de fonte elegante */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+/* Variáveis de cor para fácil manutenção */
+:root {
+    --cor-primaria: #741952;
+    --cor-secundaria: #fe3174;
+    --cor-destaque: #f1c15d;
+    --cor-complementar: #94bb68;
+    --cor-fundo: #09a3ad;
+    --cor-texto: #ffffff;
+    --cor-texto-secundario: #f0f0f0;
+}
+
+/* Reset básico para melhor controle do estilo */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    font-family: 'Poppins', sans-serif;
+    color: var(--cor-texto);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+}
+
+.container {
+    max-width: 900px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 0;
+}
+
+.hero {
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+.em-construcao-title {
+    font-size: 3rem;
+    font-weight: 600;
+    color: var(--cor-destaque);
+    margin-bottom: 1rem;
+}
+
+.em-construcao-message {
+    font-size: 1.2rem;
+    font-weight: 300;
+    line-height: 1.6;
+    max-width: 600px;
+    margin-bottom: 2rem;
+}
+
+.loading-bar {
+    width: 200px;
+    height: 4px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto;
+}
+
+.loading-bar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--cor-destaque), var(--cor-primaria));
+    animation: loading 2s infinite ease-in-out;
+}
+
+@keyframes loading {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(200%);
+    }
+}
+
+.footer {
+    width: 100%;
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: var(--cor-texto-secundario);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
